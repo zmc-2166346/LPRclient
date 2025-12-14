@@ -1,0 +1,268 @@
+// 统一表格样式
+.app-container {
+  padding: 20px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0; // 确保flex布局下能正确计算宽度
+  overflow-x: auto; // 如果内容超出，允许横向滚动
+  
+  // 表格容器样式
+  .el-table {
+    width: 100% !important;
+    border: 1px solid #ebeef5;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+    table-layout: auto; // 自动计算列宽
+    
+    // 表头样式
+    ::v-deep th.el-table__cell {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+      color: #ffffff !important;
+      font-weight: 600 !important;
+      font-size: 14px !important;
+      height: 50px !important;
+      padding: 12px 0 !important;
+      border-bottom: 2px solid #5a67d8 !important;
+      text-align: center !important;
+      
+      .cell {
+        color: #ffffff !important;
+        font-weight: 600 !important;
+      }
+    }
+    
+    // 表格行样式
+    ::v-deep tr {
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background-color: #f5f7fa !important;
+        transform: scale(1.001);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+    }
+    
+    // 斑马纹样式
+    ::v-deep .el-table__row {
+      &.el-table__row--striped {
+        background-color: #fafafa;
+        
+        &:hover {
+          background-color: #f0f2f5 !important;
+        }
+      }
+    }
+    
+    // 单元格样式
+    ::v-deep td.el-table__cell {
+      padding: 16px 0 !important;
+      font-size: 14px !important;
+      color: #606266 !important;
+      border-bottom: 1px solid #ebeef5 !important;
+      text-align: center !important;
+      
+      .cell {
+        color: #606266 !important;
+        line-height: 1.6;
+        word-break: break-word; // 自动换行
+        overflow-wrap: break-word; // 长单词换行
+      }
+    }
+    
+    // 表格主体样式
+    ::v-deep .el-table__body-wrapper {
+      width: 100% !important;
+      overflow-x: auto; // 允许横向滚动（如果内容超出）
+    }
+    
+    // 表格头部样式
+    ::v-deep .el-table__header-wrapper {
+      width: 100% !important;
+      overflow-x: auto; // 允许横向滚动（如果内容超出）
+    }
+    
+    // 确保表格列能够自适应
+    ::v-deep .el-table__body,
+    ::v-deep .el-table__header {
+      width: 100% !important;
+      table-layout: auto; // 自动计算列宽
+    }
+    
+    // 未设置宽度的列自动分配剩余空间
+    ::v-deep th.el-table__cell:not([width]),
+    ::v-deep td.el-table__cell:not([width]) {
+      min-width: 80px; // 最小宽度
+    }
+    
+    // 确保表格能够响应式调整
+    ::v-deep .el-table__inner-wrapper {
+      width: 100% !important;
+    }
+    
+    // 固定列样式
+    ::v-deep .el-table__fixed,
+    ::v-deep .el-table__fixed-right {
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    // 操作列按钮样式
+    ::v-deep .el-button {
+      margin: 0 4px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+      
+      &.el-button--small {
+        padding: 7px 15px;
+        font-size: 12px;
+      }
+    }
+    
+    // 标签样式
+    ::v-deep .el-tag {
+      border-radius: 4px;
+      padding: 0 10px;
+      font-weight: 500;
+      border: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    // 图片样式
+    ::v-deep img {
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+      
+      &:hover {
+        transform: scale(1.05);
+      }
+    }
+  }
+  
+  // 分页器样式
+  .el-pagination {
+    margin-top: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    
+    ::v-deep .el-pagination__total {
+      color: #606266;
+      font-weight: 500;
+      margin-right: 20px;
+    }
+    
+    ::v-deep .el-pagination__sizes {
+      margin-right: 20px;
+      
+      .el-select {
+        .el-input__inner {
+          border-radius: 4px;
+          border: 1px solid #dcdfe6;
+          transition: all 0.3s ease;
+          
+          &:hover {
+            border-color: #409eff;
+          }
+        }
+      }
+    }
+    
+    ::v-deep .btn-prev,
+    ::v-deep .btn-next,
+    ::v-deep .el-pager li {
+      border-radius: 4px;
+      margin: 0 4px;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background-color: #ecf5ff;
+        color: #409eff;
+        transform: translateY(-2px);
+      }
+      
+      &.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #ffffff;
+        font-weight: 600;
+      }
+    }
+    
+    ::v-deep .el-pagination__jump {
+      margin-left: 20px;
+      color: #606266;
+      
+      .el-input__inner {
+        border-radius: 4px;
+        border: 1px solid #dcdfe6;
+        transition: all 0.3s ease;
+        
+        &:hover {
+          border-color: #409eff;
+        }
+      }
+    }
+  }
+  
+  // 空状态样式
+  .el-empty {
+    padding: 60px 0;
+    
+    ::v-deep .el-empty__description {
+      color: #909399;
+      font-size: 14px;
+    }
+  }
+  
+  // 表格头部操作栏样式
+  .header {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    box-sizing: border-box;
+    
+    .el-button {
+      margin-left: 10px;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+    }
+  }
+  
+  // 确保表格容器占满宽度
+  > .el-table {
+    width: 100% !important;
+    max-width: 100%;
+  }
+  
+  // 金额样式
+  .amount {
+    color: #f56c6c;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  
+  // 费用金额样式
+  .fee-amount {
+    color: #f56c6c;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}
